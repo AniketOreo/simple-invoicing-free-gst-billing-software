@@ -1119,14 +1119,20 @@ def test_restoring_over_a_later_decline_leaves_no_decline_behind(setup):
     assert detail["declined_at"] is None
 
 
-def test_restoring_after_the_quote_was_cancelled_leaves_it_cancelled(setup):
+@pytest.mark.parametrize("document_type", ["quotation", "proforma"])
+def test_restoring_after_the_quote_was_cancelled_converts_it_again(setup, document_type):
+    """A live invoice outranks an earlier cancel of its quotation (#886)."""
     client, ledger, product = setup
-    quote = create_quotation(client, ledger["id"], product["id"])
+    quote = create_quotation(client, ledger["id"], product["id"], document_type=document_type)
     invoice = ok(convert(client, quote["id"]))
     ok(client.delete(f"/api/invoices/{invoice['id']}"))
     ok(client.post(f"/api/quotations/{quote['id']}/cancel"))
     ok(client.post(f"/api/invoices/{invoice['id']}/restore"))
-    assert ok(client.get(f"/api/quotations/{quote['id']}"))["status"] == "cancelled"
+    detail = ok(client.get(f"/api/quotations/{quote['id']}"))
+    assert detail["status"] == "converted"
+    assert detail["converted_invoice_id"] == invoice["id"]
+    assert detail["cancelled_at"] is None
+    assert detail["declined_at"] is None
 
 
 def test_the_index_is_the_backstop(setup, db_session):
