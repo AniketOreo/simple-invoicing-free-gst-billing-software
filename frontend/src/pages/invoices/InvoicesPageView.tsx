@@ -1608,7 +1608,7 @@ export default function InvoicesPage() {
     setPlaceOfSupplyChoice(invoice.place_of_supply ? { ledgerId: String(invoice.ledger_id), code: invoice.place_of_supply } : null);
     setSavedPlaceOfSupply(invoice.place_of_supply ? { ledgerId: String(invoice.ledger_id), code: invoice.place_of_supply } : null);
     setInvoiceDate(invoice.invoice_date ? invoice.invoice_date.slice(0, 10) : toIsoDate(new Date()));
-    const dueDateState = createDueDateFormState(invoice.due_date);
+    const dueDateState = createDueDateFormState(invoice.due_date, invoice.invoice_date);
     setDueDateMode(dueDateState.mode);
     setDueDate(dueDateState.exactDate);
     setDueDateDays(dueDateState.daysFromInvoice);
@@ -2934,7 +2934,7 @@ export default function InvoicesPage() {
                             updateInvoiceComposerPrefs({ dueDateMode: mode });
                           }}
                         >
-                          <option value="none">No due date</option>
+                          <option value="none">Due on the invoice date</option>
                           <option value="exact">Choose exact date</option>
                           <option value="days">Set days from invoice date</option>
                         </select>
