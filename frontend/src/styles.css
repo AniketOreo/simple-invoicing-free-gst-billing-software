@@ -1734,7 +1734,7 @@ input[type='radio'] {
   .register__row {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 10px;
+    gap: 4px;
     padding-block: 12px;
   }
 
@@ -1765,6 +1765,7 @@ input[type='radio'] {
 
   .register__row .register__tag {
     order: 4;
+    margin-right: 6px;
     padding: 2px 9px;
     font-size: 0.76rem;
   }
@@ -1807,6 +1808,10 @@ input[type='radio'] {
 
   .register__foot .register__num {
     font-size: 1.05rem;
+  }
+
+  .register__foot .register__credit {
+    margin-left: auto;
   }
 }
 
